@@ -1,0 +1,5 @@
+{
+  "name": "GBA Hub",
+  "description": "A web-based Game Boy Advance game aggregator and emulator using GBA.js.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <script>
+      window.addEventListener('error', function(e) {
+        document.body.innerHTML = '<div style="color:red; padding:20px; font-family:monospace; font-size:16px;">Global Error: ' + e.message + '<br/>' + (e.error ? e.error.stack : '') + '</div>';
+        fetch('/api/log', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: e.message, stack: e.error ? e.error.stack : '' })
+        });
+      });
+      window.ARMCore = window.ARMCore || function(){};
+      window.ARMCoreArm = window.ARMCoreArm || function(){};
+      window.ARMCoreThumb = window.ARMCoreThumb || {};
+      window.GameBoyAdvanceAudio = window.GameBoyAdvanceAudio || {};
+      window.GameBoyAdvanceVideo = window.GameBoyAdvanceVideo || {};
+      window.GameBoyAdvanceSoftwareRenderer = window.GameBoyAdvanceSoftwareRenderer || {};
+      window.MemoryProxy = window.MemoryProxy || {};
+      window.MemoryView = window.MemoryView || {};
+      window.GameBoyAdvanceRenderProxy = window.GameBoyAdvanceRenderProxy || {};
+      window.Serializer = window.Serializer || {};
+      window.GameBoyAdvanceInterruptHandler = window.GameBoyAdvanceInterruptHandler || {};
+      window.MemoryBlock = window.MemoryBlock || {};
+      window.GameBoyAdvanceKeypad = window.GameBoyAdvanceKeypad || {};
+      window.GameBoyAdvanceRTC = window.GameBoyAdvanceRTC || {};
+      window.GameBoyAdvanceGPIO = window.GameBoyAdvanceGPIO || {};
+      window.LogLevel = window.LogLevel || {};
+      window.GbaContext = window.GbaContext || {};
+      window.SRAMSavedata = window.SRAMSavedata || {};
+      window.FlashSavedata = window.FlashSavedata || {};
+      window.ROMView = window.ROMView || {};
+      window.BIOSView = window.BIOSView || {};
+      window.BadMemory = window.BadMemory || {};
+      window.EEPROMSavedata = window.EEPROMSavedata || {};
+      window.GameBoyAdvanceMMU = window.GameBoyAdvanceMMU || {};
+      window.GameBoyAdvanceIO = window.GameBoyAdvanceIO || {};
+      window.MemoryAligned16 = window.MemoryAligned16 || {};
+      window.GameBoyAdvanceVRAM = window.GameBoyAdvanceVRAM || {};
+      window.GameBoyAdvanceOAM = window.GameBoyAdvanceOAM || {};
+      window.GameBoyAdvanceOBJ = window.GameBoyAdvanceOBJ || {};
+      window.GameBoyAdvancePalette = window.GameBoyAdvancePalette || {};
+      window.GameBoyAdvanceOBJLayer = window.GameBoyAdvanceOBJLayer || {};
+      window.GameBoyAdvanceSIO = window.GameBoyAdvanceSIO || {};
+      window.GameBoyAdvance = window.GameBoyAdvance || {};
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
